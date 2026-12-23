@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #09090b;
+    color: #eae8e3;
+  }
+
+  body {
+    background-color: #09090b;
+    color: #eae8e3;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: #e5383b;
+    color: #ffffff;
+  }
+}
+
+/* Subtle filmic grain overlay without hurting scroll performance */
+.stage-noise::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.025;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+.media-placeholder {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(229, 56, 59, 0.22), transparent 48%),
+    radial-gradient(circle at 80% 80%, rgba(234, 232, 227, 0.08), transparent 45%),
+    linear-gradient(145deg, #16161c 0%, #0d0d11 100%);
+}
